@@ -8,6 +8,10 @@ Markdown格式的二十六史，获历朝代纳为正统的史书，又称“正
 
 更新至清史稿
 
+## Hugging Face 数据集
+
+本仓库同时发布为 Hugging Face 数据集：[JinyangWang27/chinese-official-histories](https://huggingface.co/datasets/JinyangWang27/chinese-official-histories)，提供每行一卷的 Parquet 版本，可用 `load_dataset()` 直接加载。
+
 ## 总目录
 
 [史记](二十六史/史记/目录.md)
@@ -66,6 +70,10 @@ Markdown格式的二十六史，获历朝代纳为正统的史书，又称“正
 ## TODO
 
 1. 表略，表格略
+
+## 来源
+
+文本整理自一个 EPUB 电子书，具体版本与出处已不可考。如您知道出处，欢迎在 [GitHub](https://github.com/JinyangWang27/26-histories/issues) 提 issue 告知。
 
 ## 许可
 
