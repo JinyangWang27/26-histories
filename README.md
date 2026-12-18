@@ -66,3 +66,7 @@ Markdown格式的二十六史，获历朝代纳为正统的史书，又称“正
 ## TODO
 
 1. 表略，表格略
+
+## 许可
+
+除 `scripts/` 外，本仓库内容采用 [CC BY 4.0](LICENSE) 许可。`scripts/` 目录下的代码采用 [MIT](scripts/LICENSE) 许可。
