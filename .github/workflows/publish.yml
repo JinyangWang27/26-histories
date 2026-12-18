@@ -1,0 +1,48 @@
+name: Publish to Hugging Face
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "二十六史/**"
+      - "huggingface/**"
+      - "scripts/**"
+      - "README.md" # defines the book order
+      - ".github/workflows/publish.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      id-token: write # exchanged for a short-lived Hugging Face token
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Build dataset folder
+        run: |
+          mkdir -p dist/hf
+          uv run scripts/build_parquet.py dist/hf/data/train-00000-of-00001.parquet
+          cp -R 二十六史 dist/hf/
+          cp huggingface/README.md dist/hf/README.md
+
+      - name: Upload to Hugging Face
+        env:
+          HF_OIDC_RESOURCE: datasets/JinyangWang27/chinese-official-histories
+        run: |
+          uvx --from huggingface_hub==2.8.0 hf upload \
+            JinyangWang27/chinese-official-histories dist/hf . \
+            --repo-type dataset \
+            --delete "二十六史/*" --delete "data/*" \
+            --commit-message "Sync from GitHub ${GITHUB_SHA::7}"
