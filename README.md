@@ -73,7 +73,7 @@ Markdown格式的二十六史，获历朝代纳为正统的史书，又称“正
 
 ## 来源
 
-文本整理自一个 EPUB 电子书，具体版本与出处已不可考。如您知道出处，欢迎在 [GitHub](https://github.com/JinyangWang27/26-histories/issues) 提 issue 告知。
+由本人自行整理为 Markdown 格式。
 
 ## 许可
 
